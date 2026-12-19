@@ -77,6 +77,27 @@ class DashboardController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
 
+        // Last six months appointment volume for the trend chart.
+        $monthlyTrend = collect(range(5, 0))
+            ->map(function ($monthsAgo) use ($appointments) {
+                $month = now()->subMonths($monthsAgo);
+                return [
+                    'label' => $month->format('M'),
+                    'count' => $appointments()
+                        ->whereYear('appointment_date', $month->year)
+                        ->whereMonth('appointment_date', $month->month)
+                        ->count(),
+                ];
+            });
+
+        $nextAppointment = $appointments()
+            ->with(['patient', 'doctor'])
+            ->whereIn('status', ['Scheduled', 'Confirmed'])
+            ->whereDate('appointment_date', '>=', today())
+            ->orderBy('appointment_date')
+            ->orderBy('appointment_time')
+            ->first();
+
         return view('dashboard', [
             'isDoctor' => $isDoctor,
             'doctor' => $doctor,
@@ -87,6 +108,8 @@ class DashboardController extends Controller
             'recentBills' => $recentBills,
             'departmentStats' => $departmentStats,
             'statusBreakdown' => $statusBreakdown,
+            'monthlyTrend' => $monthlyTrend,
+            'nextAppointment' => $nextAppointment,
         ]);
     }
 }

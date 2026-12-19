@@ -61,9 +61,9 @@
 
     <div class="sidebar-footer">
         <div class="d-flex align-items-center gap-2 mb-1">
-            <i class="bi bi-shield-check text-info"></i>
-            <span class="fw-semibold text-white">Secure Session</span>
+            <i class="bi bi-shield-check" style="color: var(--blue);"></i>
+            <span class="fw-semibold">Secure Session</span>
         </div>
-        Signed in as <span class="text-white text-capitalize">{{ $user->role }}</span>
+        Signed in as <span class="text-white fw-semibold text-capitalize">{{ $user->role }}</span>
     </div>
 </aside>

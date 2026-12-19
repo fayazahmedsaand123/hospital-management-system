@@ -4,169 +4,318 @@
 @section('page-title', 'Dashboard')
 @section('page-subtitle', 'Welcome back, ' . auth()->user()->name)
 
+@php
+    $party = fn ($name) => \Illuminate\Support\Str::of($name)->explode(' ')->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode('');
+    $hour = (int) now()->format('H');
+    $greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+    $statusColors = [
+        'Scheduled' => '#2563eb',
+        'Confirmed' => '#0d9488',
+        'Completed' => '#22c55e',
+        'Cancelled' => '#ef4444',
+        'No Show' => '#f59e0b',
+    ];
+@endphp
+
 @section('content')
+    {{-- Welcome banner --}}
+    <div class="dash-hero">
+        <div>
+            <h2>{{ $greeting }}, {{ auth()->user()->name }}</h2>
+            <p>{{ now()->format('l, d F Y') }} · Here is what is happening at the hospital today.</p>
+        </div>
+        <div class="dash-hero-actions">
+            @if (auth()->user()->isAdminOrReceptionist())
+                <a href="{{ route('appointments.index') }}" class="btn btn-sm btn-hero-light">
+                    <i class="bi bi-calendar2-plus-fill me-1"></i> New Appointment
+                </a>
+                <a href="{{ route('patients.index') }}" class="btn btn-sm btn-hero">
+                    <i class="bi bi-person-plus-fill me-1"></i> Add Patient
+                </a>
+            @else
+                <a href="{{ route('appointments.index') }}" class="btn btn-sm btn-hero-light">
+                    <i class="bi bi-calendar2-week-fill me-1"></i> My Schedule
+                </a>
+                <a href="{{ route('prescriptions.index') }}" class="btn btn-sm btn-hero">
+                    <i class="bi bi-clipboard2-pulse-fill me-1"></i> Prescriptions
+                </a>
+            @endif
+        </div>
+    </div>
+
+    {{-- Stat cards --}}
     <div class="row g-3 mb-3">
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon teal"><i class="bi bi-people-fill"></i></div>
                 <div>
                     <div class="stat-label">Total Patients</div>
                     <div class="stat-value">{{ number_format($stats['patients']) }}</div>
-                    <div class="stat-hint">{{ $isDoctor ? 'Patients you have seen' : 'Registered in the system' }}</div>
+                    <div class="stat-hint">{{ $isDoctor ? 'Patients you have seen' : 'Registered in system' }}</div>
                 </div>
-                <div class="stat-icon teal"><i class="bi bi-people-fill"></i></div>
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon navy"><i class="bi bi-person-badge-fill"></i></div>
                 <div>
                     <div class="stat-label">Total Doctors</div>
                     <div class="stat-value">{{ number_format($stats['doctors']) }}</div>
                     <div class="stat-hint">Across all departments</div>
                 </div>
-                <div class="stat-icon navy"><i class="bi bi-person-badge-fill"></i></div>
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon indigo"><i class="bi bi-diagram-3-fill"></i></div>
                 <div>
                     <div class="stat-label">Departments</div>
                     <div class="stat-value">{{ number_format($stats['departments']) }}</div>
                     <div class="stat-hint">Active hospital units</div>
                 </div>
-                <div class="stat-icon indigo"><i class="bi bi-diagram-3-fill"></i></div>
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon amber"><i class="bi bi-calendar2-check-fill"></i></div>
                 <div>
-                    <div class="stat-label">Today's Appointments</div>
+                    <div class="stat-label">Today's Visits</div>
                     <div class="stat-value">{{ number_format($stats['today_appointments']) }}</div>
                     <div class="stat-hint">{{ now()->format('D, d M Y') }}</div>
                 </div>
-                <div class="stat-icon amber"><i class="bi bi-calendar2-check-fill"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="row g-3 mb-4">
+    <div class="row g-3 mb-3">
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon green"><i class="bi bi-check2-circle"></i></div>
                 <div>
                     <div class="stat-label">Completed</div>
                     <div class="stat-value">{{ number_format($stats['completed']) }}</div>
                     <div class="stat-hint">All-time completed visits</div>
                 </div>
-                <div class="stat-icon green"><i class="bi bi-check2-circle"></i></div>
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card stat-card">
+            <div class="dash-stat">
+                <div class="stat-icon teal"><i class="bi bi-clock-history"></i></div>
                 <div>
                     <div class="stat-label">Upcoming</div>
                     <div class="stat-value">{{ number_format($stats['upcoming']) }}</div>
-                    <div class="stat-hint">Scheduled and confirmed</div>
+                    <div class="stat-hint">Scheduled &amp; confirmed</div>
                 </div>
-                <div class="stat-icon teal"><i class="bi bi-clock-history"></i></div>
             </div>
         </div>
 
         @if ($isDoctor)
             <div class="col-12 col-xl-6">
-                <div class="card stat-card">
+                <div class="dash-stat">
+                    <div class="stat-icon navy"><i class="bi bi-clipboard2-pulse-fill"></i></div>
                     <div>
                         <div class="stat-label">Prescriptions Written</div>
                         <div class="stat-value">{{ number_format($stats['prescriptions']) }}</div>
                         <div class="stat-hint">Medical records created by you</div>
                     </div>
-                    <div class="stat-icon navy"><i class="bi bi-clipboard2-pulse-fill"></i></div>
                 </div>
             </div>
         @else
             <div class="col-6 col-xl-3">
-                <div class="card stat-card">
-                    <div>
-                        <div class="stat-label">Outstanding Bills</div>
-                        <div class="stat-value text-danger">Rs {{ number_format($stats['outstanding'], 0) }}</div>
-                        <div class="stat-hint">Pending patient balances</div>
-                    </div>
+                <div class="dash-stat">
                     <div class="stat-icon rose"><i class="bi bi-exclamation-circle-fill"></i></div>
+                    <div>
+                        <div class="stat-label">Outstanding</div>
+                        <div class="stat-value text-danger">Rs {{ number_format($stats['outstanding'], 0) }}</div>
+                        <div class="stat-hint">Pending balances</div>
+                    </div>
                 </div>
             </div>
             <div class="col-6 col-xl-3">
-                <div class="card stat-card">
+                <div class="dash-stat">
+                    <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
                     <div>
-                        <div class="stat-label">Payments Collected</div>
+                        <div class="stat-label">Collected</div>
                         <div class="stat-value text-success">Rs {{ number_format($stats['collected'], 0) }}</div>
                         <div class="stat-hint">Lifetime collections</div>
                     </div>
-                    <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
                 </div>
             </div>
         @endif
     </div>
 
-    <div class="row g-3">
+    <div class="row g-3 mb-3">
+        {{-- Appointments trend chart --}}
         <div class="col-xl-8">
-            <div class="card mb-3">
-                <div class="card-header d-flex align-items-center justify-content-between">
+            <div class="dash-panel">
+                <div class="panel-head">
                     <div>
-                        <h2 class="card-title">Today's Schedule</h2>
-                        <p class="card-subtitle">{{ $todaySchedule->count() }} appointment(s) for {{ now()->format('l, d F Y') }}</p>
+                        <h3>Appointments Overview</h3>
+                        <p>Monthly visit volume over the last six months</p>
                     </div>
-                    <i class="bi bi-calendar2-week fs-5 text-secondary"></i>
+                    <span class="panel-pill">{{ number_format($monthlyTrend->sum('count')) }} total</span>
                 </div>
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Time</th>
-                                <th>Patient</th>
-                                @unless ($isDoctor)
-                                    <th>Doctor</th>
-                                @endunless
-                                <th>Reason</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($todaySchedule as $appointment)
-                                <tr>
-                                    <td class="fw-semibold">{{ $appointment->formatted_time }}</td>
-                                    <td>
-                                        <a href="{{ route('patients.show', $appointment->patient) }}" class="fw-semibold text-decoration-none">
-                                            {{ $appointment->patient->patient_name }}
-                                        </a>
-                                        <div class="text-muted small">{{ $appointment->patient->patient_code }}</div>
-                                    </td>
-                                    @unless ($isDoctor)
-                                        <td>
-                                            {{ $appointment->doctor->doctor_name }}
-                                            <div class="text-muted small">{{ $appointment->doctor->department->department_name }}</div>
-                                        </td>
-                                    @endunless
-                                    <td>{{ $appointment->reason ?: '—' }}</td>
-                                    <td><span class="badge {{ $appointment->status_badge_class }}">{{ $appointment->status }}</span></td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="{{ $isDoctor ? 4 : 5 }}">
-                                        <div class="empty-state">
-                                            <i class="bi bi-calendar-x"></i>
-                                            No appointments scheduled for today.
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                <div class="panel-body">
+                    <div class="chart-box">
+                        <canvas id="trendChart"></canvas>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between">
+        {{-- Next appointment --}}
+        <div class="col-xl-4">
+            <div class="dash-panel">
+                <div class="panel-head">
                     <div>
-                        <h2 class="card-title">Upcoming Appointments</h2>
-                        <p class="card-subtitle">Next confirmed and scheduled visits</p>
+                        <h3>Next Patient</h3>
+                        <p>Upcoming confirmed visit</p>
+                    </div>
+                    <i class="bi bi-arrow-right-circle text-secondary"></i>
+                </div>
+                <div class="panel-body">
+                    @if ($nextAppointment)
+                        <div class="next-appt">
+                            <div class="avatar-lg">{{ strtoupper($party($nextAppointment->patient->patient_name)) }}</div>
+                            <div class="min-w-0">
+                                <div class="s-name text-truncate">{{ $nextAppointment->patient->patient_name }}</div>
+                                <div class="s-sub text-truncate">
+                                    {{ $nextAppointment->reason ?: 'General consultation' }}
+                                </div>
+                                <div class="s-sub mt-1">
+                                    <i class="bi bi-clock me-1"></i>
+                                    {{ $nextAppointment->appointment_date->format('d M') }}, {{ $nextAppointment->formatted_time }}
+                                </div>
+                            </div>
+                            <a href="{{ route('patients.show', $nextAppointment->patient) }}" class="call-btn" title="View patient">
+                                <i class="bi bi-person-lines-fill"></i>
+                            </a>
+                        </div>
+                        <div class="section-divider"></div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge {{ $nextAppointment->status_badge_class }}">{{ $nextAppointment->status }}</span>
+                            @unless ($isDoctor)
+                                <span class="text-muted small">Dr. {{ $nextAppointment->doctor->doctor_name }}</span>
+                            @endunless
+                        </div>
+                    @else
+                        <div class="empty-state py-4">
+                            <i class="bi bi-calendar2-plus"></i>
+                            No upcoming appointments scheduled.
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        {{-- Today's schedule --}}
+        <div class="col-xl-5">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Today's Schedule</h3>
+                        <p>{{ $todaySchedule->count() }} appointment(s) for {{ now()->format('l, d F') }}</p>
+                    </div>
+                    <a href="{{ route('appointments.index') }}" class="panel-pill text-decoration-none">View all</a>
+                </div>
+                <div class="panel-body">
+                    <div class="schedule-list">
+                        @forelse ($todaySchedule->take(5) as $appointment)
+                            <div class="schedule-item">
+                                <div class="time-chip">
+                                    {{ $appointment->formatted_time }}
+                                </div>
+                                <div class="min-w-0 flex-grow-1">
+                                    <div class="s-name text-truncate">{{ $appointment->patient->patient_name }}</div>
+                                    <div class="s-sub text-truncate">
+                                        {{ $appointment->reason ?: 'General consultation' }}
+                                        @unless ($isDoctor)
+                                            · {{ $appointment->doctor->doctor_name }}
+                                        @endunless
+                                    </div>
+                                </div>
+                                <span class="badge {{ $appointment->status_badge_class }}">{{ $appointment->status }}</span>
+                            </div>
+                        @empty
+                            <div class="empty-state py-4">
+                                <i class="bi bi-calendar-x"></i>
+                                No appointments scheduled for today.
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Appointment status donut --}}
+        <div class="col-xl-3">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Appointment Status</h3>
+                        <p>All-time breakdown</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-box-sm mb-3">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="legend-list">
+                        @foreach (\App\Models\Appointment::STATUSES as $status)
+                            <div class="legend-row">
+                                <span class="legend-label">
+                                    <span class="dot" style="background: {{ $statusColors[$status] ?? '#94a3b8' }};"></span>
+                                    {{ $status }}
+                                </span>
+                                <strong>{{ number_format($statusBreakdown[$status] ?? 0) }}</strong>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Department overview --}}
+        <div class="col-xl-4">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Department Overview</h3>
+                        <p>Doctors &amp; visits per unit</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    @php($maxAppointments = max(1, (int) $departmentStats->max('appointments_count')))
+                    @forelse ($departmentStats as $department)
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-semibold">{{ $department->department_name }}</span>
+                                <span class="text-muted">
+                                    {{ $department->doctors_count }} doctors · {{ $department->appointments_count }} visits
+                                </span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: {{ round(($department->appointments_count / $maxAppointments) * 100) }}%"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="empty-state py-4"><i class="bi bi-diagram-3"></i>No departments yet.</div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-0">
+        {{-- Upcoming appointments table --}}
+        <div class="col-xl-8">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Upcoming Appointments</h3>
+                        <p>Next confirmed and scheduled visits</p>
                     </div>
                     <a href="{{ route('appointments.index') }}" class="btn btn-sm btn-soft">View all</a>
                 </div>
@@ -215,13 +364,16 @@
         </div>
 
         <div class="col-xl-4">
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h2 class="card-title">Recent Patient Registrations</h2>
+            <div class="dash-panel mb-3">
+                <div class="panel-head">
+                    <div>
+                        <h3>Recent Patients</h3>
+                        <p>Latest registrations</p>
+                    </div>
                 </div>
                 <div class="list-group list-group-flush">
                     @forelse ($recentPatients as $patient)
-                        <a href="{{ route('patients.show', $patient) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <a href="{{ route('patients.show', $patient) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 border-top">
                             <div>
                                 <div class="fw-semibold">{{ $patient->patient_name }}</div>
                                 <div class="text-muted small">{{ $patient->patient_code }} · {{ $patient->gender }} · {{ $patient->age }} yrs</div>
@@ -234,51 +386,18 @@
                 </div>
             </div>
 
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h2 class="card-title">Department Overview</h2>
-                </div>
-                <div class="card-body">
-                    @php($maxAppointments = max(1, (int) $departmentStats->max('appointments_count')))
-                    @foreach ($departmentStats as $department)
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between small mb-1">
-                                <span class="fw-semibold">{{ $department->department_name }}</span>
-                                <span class="text-muted">
-                                    {{ $department->doctors_count }} doctors · {{ $department->appointments_count }} visits
-                                </span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: {{ round(($department->appointments_count / $maxAppointments) * 100) }}%"></div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h2 class="card-title">Appointment Status</h2>
-                </div>
-                <div class="card-body">
-                    @foreach (\App\Models\Appointment::STATUSES as $status)
-                        <div class="summary-line">
-                            <span class="text-muted">{{ $status }}</span>
-                            <strong>{{ number_format($statusBreakdown[$status] ?? 0) }}</strong>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
             @unless ($isDoctor)
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h2 class="card-title">Recent Billing Activity</h2>
+                <div class="dash-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Recent Billing Activity</h3>
+                            <p>Latest invoices</p>
+                        </div>
                         <a href="{{ route('bills.index') }}" class="btn btn-sm btn-soft">View all</a>
                     </div>
                     <div class="list-group list-group-flush">
                         @forelse ($recentBills as $bill)
-                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="list-group-item d-flex justify-content-between align-items-center border-0 border-top">
                                 <div>
                                     <div class="fw-semibold">{{ $bill->bill_number }}</div>
                                     <div class="text-muted small">{{ $bill->patient->patient_name }}</div>
@@ -297,3 +416,105 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            if (typeof Chart === 'undefined') return;
+
+            Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+            Chart.defaults.color = '#6b7280';
+
+            const trendCanvas = document.getElementById('trendChart');
+            if (trendCanvas) {
+                const ctx = trendCanvas.getContext('2d');
+                const gradient = ctx.createLinearGradient(0, 0, 0, 250);
+                gradient.addColorStop(0, 'rgba(37, 99, 235, .28)');
+                gradient.addColorStop(1, 'rgba(37, 99, 235, .02)');
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: @json($monthlyTrend->pluck('label')),
+                        datasets: [{
+                            label: 'Appointments',
+                            data: @json($monthlyTrend->pluck('count')),
+                            borderColor: '#2563eb',
+                            backgroundColor: gradient,
+                            fill: true,
+                            tension: .4,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#2563eb',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#0f2557',
+                                padding: 10,
+                                cornerRadius: 10,
+                                displayColors: false,
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                grid: { color: '#eef2f8' },
+                                border: { display: false },
+                            },
+                            x: {
+                                grid: { display: false },
+                                border: { display: false },
+                            },
+                        },
+                    },
+                });
+            }
+
+            const statusCanvas = document.getElementById('statusChart');
+            if (statusCanvas) {
+                const statuses = @json(\App\Models\Appointment::STATUSES);
+                const statusValues = @json($statusBreakdown);
+                const statusColors = @json($statusColors);
+                const colors = statuses.map(s => statusColors[s] || '#94a3b8');
+                const values = statuses.map(s => statusValues[s] || 0);
+                const total = values.reduce((a, b) => a + b, 0);
+
+                new Chart(statusCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: statuses,
+                        datasets: [{
+                            data: total > 0 ? values : [1],
+                            backgroundColor: total > 0 ? colors : ['#e5e9f2'],
+                            borderWidth: 0,
+                            hoverOffset: 6,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: total > 0,
+                                backgroundColor: '#0f2557',
+                                padding: 10,
+                                cornerRadius: 10,
+                            },
+                        },
+                    },
+                });
+            }
+        })();
+    </script>
+@endpush

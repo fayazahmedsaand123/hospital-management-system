@@ -312,7 +312,7 @@
                     <p>Every treatment plan is tailored to your unique needs and long-term wellbeing.</p>
                 </div>
                 <div class="why-card">
-                    <div class="wc-icon"><i class="bi bi-microscope"></i></div>
+                    <div class="wc-icon"><i class="bi bi-cpu-fill"></i></div>
                     <h3>Advanced Technology</h3>
                     <p>Modern diagnostic and treatment equipment for faster, more accurate results.</p>
                 </div>

@@ -1140,3 +1140,93 @@ a {
     object-fit: cover;
     object-position: center 20%;
 }
+
+/* ============ Patient & department media ============ */
+.person-avatar {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, .18);
+    border: 2px solid #fff;
+    outline: 1px solid #e3ecf8;
+}
+
+.person-avatar.person-avatar-lg {
+    width: 76px;
+    height: 76px;
+}
+
+.person-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+}
+
+.person-avatar .avatar-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    font-weight: 800;
+    font-size: .82rem;
+    color: var(--blue);
+    background: linear-gradient(135deg, #e8f2ff, #c7e0ff);
+}
+
+.person-avatar.person-avatar-lg .avatar-fallback {
+    font-size: 1.2rem;
+}
+
+.dept-thumb {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-2), var(--blue));
+    box-shadow: 0 6px 14px rgba(37, 99, 235, .24);
+}
+
+.dept-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dept-thumb.dept-thumb-lg {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    font-size: 1.6rem;
+}
+
+.dept-upload-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-2), var(--blue));
+    box-shadow: 0 6px 14px rgba(37, 99, 235, .24);
+}
+
+.dept-upload-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

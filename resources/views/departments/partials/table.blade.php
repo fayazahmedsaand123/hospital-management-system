@@ -12,9 +12,21 @@
             @forelse ($departments as $department)
                 <tr>
                     <td>
-                        <div class="fw-semibold">{{ $department->department_name }}</div>
-                        <div class="text-muted small">
-                            {{ $department->description ? \Illuminate\Support\Str::limit($department->description, 90) : 'No description' }}
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="dept-thumb">
+                                @if ($department->image_url)
+                                    <img src="{{ $department->image_url }}" alt="{{ $department->department_name }}" loading="lazy"
+                                         onerror="this.remove();this.parentElement.innerHTML='<i class=\'bi {{ $department->icon_class }}\'></i>';">
+                                @else
+                                    <i class="bi {{ $department->icon_class }}"></i>
+                                @endif
+                            </span>
+                            <div>
+                                <div class="fw-semibold">{{ $department->department_name }}</div>
+                                <div class="text-muted small">
+                                    {{ $department->description ? \Illuminate\Support\Str::limit($department->description, 90) : 'No description' }}
+                                </div>
+                            </div>
                         </div>
                     </td>
                     <td>

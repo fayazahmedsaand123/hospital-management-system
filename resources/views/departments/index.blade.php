@@ -50,12 +50,25 @@
         <div class="modal fade" id="departmentModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
-                    <form id="departmentForm" novalidate>
+                    <form id="departmentForm" enctype="multipart/form-data" novalidate>
                         <div class="modal-header">
                             <h5 class="modal-title" id="departmentModalTitle">Add Department</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label" for="image">Department Image</label>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="dept-upload-preview" id="departmentImagePreview">
+                                        <i class="bi bi-diagram-3-fill"></i>
+                                    </span>
+                                    <div class="flex-grow-1">
+                                        <input type="file" name="image" id="image"
+                                               class="form-control" accept="image/jpeg,image/png,image/webp">
+                                        <div class="form-text">JPG, PNG or WEBP · max 4MB.</div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="mb-3">
                                 <label class="form-label" for="department_name">Department Name</label>
                                 <input type="text" name="department_name" id="department_name" class="form-control" required maxlength="100">

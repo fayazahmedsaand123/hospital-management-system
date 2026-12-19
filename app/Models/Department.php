@@ -13,9 +13,52 @@ class Department extends Model
 
     protected $fillable = [
         'department_name',
+        'image',
         'description',
         'status',
     ];
+
+    protected $appends = ['image_url', 'icon_class'];
+
+    private const ICON_MAP = [
+        'emergency' => 'bi-truck-front-fill',
+        'pediatric' => 'bi-emoji-smile-fill',
+        'cardio' => 'bi-heart-pulse-fill',
+        'neuro' => 'bi-lightning-charge-fill',
+        'ortho' => 'bi-bandaid-fill',
+        'derma' => 'bi-droplet-fill',
+        'gyn' => 'bi-gender-female',
+        'ent' => 'bi-ear-fill',
+        'eye' => 'bi-eye-fill',
+        'ophth' => 'bi-eye-fill',
+        'general' => 'bi-hospital-fill',
+        'medicine' => 'bi-capsule-pill',
+        'surgery' => 'bi-scissors',
+        'dental' => 'bi-emoji-smile',
+        'lab' => 'bi-clipboard2-pulse-fill',
+        'radio' => 'bi-radioactive',
+    ];
+
+    public function getImageUrlAttribute(): ?string
+    {
+        if ($this->image && file_exists(public_path('uploads/departments/' . $this->image))) {
+            return asset('uploads/departments/' . $this->image);
+        }
+
+        return null;
+    }
+
+    public function getIconClassAttribute(): string
+    {
+        $key = strtolower($this->department_name ?? '');
+        foreach (self::ICON_MAP as $needle => $icon) {
+            if (str_contains($key, $needle)) {
+                return $icon;
+            }
+        }
+
+        return 'bi-heart-pulse-fill';
+    }
 
     public function doctors(): HasMany
     {

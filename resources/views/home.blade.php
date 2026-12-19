@@ -216,6 +216,9 @@
             <div class="services-grid">
                 @foreach ($departmentsToShow as $department)
                     <article class="service-card">
+                        @if ($department->image_url ?? null)
+                            <img src="{{ $department->image_url }}" alt="{{ $department->department_name }}" class="service-img" loading="lazy">
+                        @endif
                         <div class="service-icon">
                             <i class="bi {{ $iconForDepartment($department->department_name ?? $department['department_name']) }}"></i>
                         </div>

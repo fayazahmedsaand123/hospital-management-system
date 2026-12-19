@@ -48,13 +48,26 @@
     <div class="modal fade" id="patientModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
-                <form id="patientForm" novalidate>
+                <form id="patientForm" enctype="multipart/form-data" novalidate>
                     <div class="modal-header">
                         <h5 class="modal-title" id="patientModalTitle">Register Patient</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" for="photo">Patient Photo</label>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="doctor-upload-preview" id="patientPhotoPreview">
+                                        <i class="bi bi-person-fill"></i>
+                                    </span>
+                                    <div class="flex-grow-1">
+                                        <input type="file" name="photo" id="photo"
+                                               class="form-control" accept="image/jpeg,image/png,image/webp">
+                                        <div class="form-text">JPG, PNG or WEBP · max 4MB.</div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="patient_name">Full Name</label>
                                 <input type="text" name="patient_name" id="patient_name" class="form-control" required maxlength="120">

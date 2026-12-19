@@ -23,9 +23,7 @@
     <div class="card mb-3">
         <div class="card-body">
             <div class="d-flex flex-wrap align-items-center gap-3">
-                <span class="avatar" style="width: 64px; height: 64px; font-size: 1.25rem;">
-                    {{ strtoupper(mb_substr($patient->patient_name, 0, 2)) }}
-                </span>
+                @include('partials.avatar', ['name' => $patient->patient_name, 'url' => $patient->portrait_url, 'modifier' => 'person-avatar-lg'])
                 <div class="flex-grow-1">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <h2 class="fw-bold mb-0">{{ $patient->patient_name }}</h2>

@@ -30,11 +30,11 @@ class DepartmentController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'department_name' => ['required', 'string', 'max:100', 'unique:departments,department_name'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'status' => ['required', 'in:active,inactive'],
-        ]);
+        $data = $this->validatedData($request);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->storeImage($request);
+        }
 
         Department::create($data);
 
@@ -50,14 +50,12 @@ class DepartmentController extends Controller
 
     public function update(Request $request, Department $department)
     {
-        $data = $request->validate([
-            'department_name' => [
-                'required', 'string', 'max:100',
-                Rule::unique('departments', 'department_name')->ignore($department->id),
-            ],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'status' => ['required', 'in:active,inactive'],
-        ]);
+        $data = $this->validatedData($request, $department);
+
+        if ($request->hasFile('image')) {
+            $this->deleteImage($department);
+            $data['image'] = $this->storeImage($request);
+        }
 
         $department->update($data);
 
@@ -74,8 +72,50 @@ class DepartmentController extends Controller
             ], 422);
         }
 
+        $this->deleteImage($department);
         $department->delete();
 
         return response()->json(['message' => 'Department deleted successfully.']);
+    }
+
+    private function validatedData(Request $request, ?Department $department = null): array
+    {
+        $data = $request->validate([
+            'department_name' => [
+                'required', 'string', 'max:100',
+                Rule::unique('departments', 'department_name')->ignore($department?->id),
+            ],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'status' => ['required', 'in:active,inactive'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+
+        unset($data['image']);
+
+        return $data;
+    }
+
+    private function storeImage(Request $request): string
+    {
+        $directory = public_path('uploads/departments');
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $file = $request->file('image');
+        $filename = uniqid('department_', true) . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return $filename;
+    }
+
+    private function deleteImage(Department $department): void
+    {
+        if ($department->image) {
+            $path = public_path('uploads/departments/' . $department->image);
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
     }
 }

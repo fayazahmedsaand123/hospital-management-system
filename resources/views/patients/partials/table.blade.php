@@ -13,10 +13,15 @@
             @forelse ($patients as $patient)
                 <tr>
                     <td>
-                        <a href="{{ route('patients.show', $patient) }}" class="fw-semibold text-decoration-none">
-                            {{ $patient->patient_name }}
-                        </a>
-                        <div class="text-muted small">{{ $patient->patient_code }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $patient->patient_name, 'url' => $patient->portrait_url])
+                            <div>
+                                <a href="{{ route('patients.show', $patient) }}" class="fw-semibold text-decoration-none">
+                                    {{ $patient->patient_name }}
+                                </a>
+                                <div class="text-muted small">{{ $patient->patient_code }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td>
                         {{ $patient->gender }}

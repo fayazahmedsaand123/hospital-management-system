@@ -21,8 +21,13 @@
                     </td>
                     <td>{{ $bill->bill_date->format('d M Y') }}</td>
                     <td>
-                        {{ $bill->patient->patient_name }}
-                        <div class="text-muted small">{{ $bill->patient->patient_code }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $bill->patient->patient_name, 'url' => $bill->patient->portrait_url])
+                            <div>
+                                {{ $bill->patient->patient_name }}
+                                <div class="text-muted small">{{ $bill->patient->patient_code }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td class="text-end">Rs {{ number_format($bill->total_amount, 2) }}</td>
                     <td class="text-end fw-semibold text-success">Rs {{ number_format($bill->paid_amount, 2) }}</td>

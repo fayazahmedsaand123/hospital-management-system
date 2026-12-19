@@ -19,10 +19,15 @@
                     <td class="fw-semibold">{{ $bill->bill_number }}</td>
                     <td>{{ $bill->bill_date->format('d M Y') }}</td>
                     <td>
-                        <a href="{{ route('patients.show', $bill->patient) }}" class="fw-semibold text-decoration-none">
-                            {{ $bill->patient->patient_name }}
-                        </a>
-                        <div class="text-muted small">{{ $bill->patient->patient_code }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $bill->patient->patient_name, 'url' => $bill->patient->portrait_url])
+                            <div>
+                                <a href="{{ route('patients.show', $bill->patient) }}" class="fw-semibold text-decoration-none">
+                                    {{ $bill->patient->patient_name }}
+                                </a>
+                                <div class="text-muted small">{{ $bill->patient->patient_code }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td><span class="badge badge-soft-primary">{{ $bill->items_count }}</span></td>
                     <td class="text-end fw-semibold">Rs {{ number_format($bill->total_amount, 2) }}</td>

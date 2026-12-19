@@ -15,10 +15,15 @@
                 <tr>
                     <td class="fw-semibold">{{ $patient->patient_code }}</td>
                     <td>
-                        <a href="{{ route('patients.show', $patient) }}" class="fw-semibold text-decoration-none">
-                            {{ $patient->patient_name }}
-                        </a>
-                        <div class="text-muted small">{{ $patient->email ?: 'No email recorded' }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $patient->patient_name, 'url' => $patient->portrait_url])
+                            <div>
+                                <a href="{{ route('patients.show', $patient) }}" class="fw-semibold text-decoration-none">
+                                    {{ $patient->patient_name }}
+                                </a>
+                                <div class="text-muted small">{{ $patient->email ?: 'No email recorded' }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td>{{ $patient->gender }}</td>
                     <td>{{ $patient->age !== null ? $patient->age . ' yrs' : '—' }}</td>

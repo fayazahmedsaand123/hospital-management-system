@@ -16,10 +16,15 @@
             @forelse ($doctors as $doctor)
                 <tr>
                     <td>
-                        <a href="{{ route('doctors.show', $doctor) }}" class="fw-semibold text-decoration-none">
-                            {{ $doctor->doctor_name }}
-                        </a>
-                        <div class="text-muted small">{{ $doctor->phone }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $doctor->doctor_name, 'url' => $doctor->portrait_url])
+                            <div>
+                                <a href="{{ route('doctors.show', $doctor) }}" class="fw-semibold text-decoration-none">
+                                    {{ $doctor->doctor_name }}
+                                </a>
+                                <div class="text-muted small">{{ $doctor->phone }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td>{{ $doctor->department?->department_name ?? '—' }}</td>
                     <td class="text-muted">{{ $doctor->specialization }}</td>

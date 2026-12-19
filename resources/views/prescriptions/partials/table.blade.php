@@ -15,12 +15,22 @@
                 <tr>
                     <td class="fw-semibold">{{ $prescription->prescription_date->format('d M Y') }}</td>
                     <td>
-                        <a href="{{ route('patients.show', $prescription->patient) }}" class="fw-semibold text-decoration-none">
-                            {{ $prescription->patient->patient_name }}
-                        </a>
-                        <div class="text-muted small">{{ $prescription->patient->patient_code }}</div>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $prescription->patient->patient_name, 'url' => $prescription->patient->portrait_url])
+                            <div>
+                                <a href="{{ route('patients.show', $prescription->patient) }}" class="fw-semibold text-decoration-none">
+                                    {{ $prescription->patient->patient_name }}
+                                </a>
+                                <div class="text-muted small">{{ $prescription->patient->patient_code }}</div>
+                            </div>
+                        </div>
                     </td>
-                    <td>{{ $prescription->doctor->doctor_name }}</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            @include('partials.avatar', ['name' => $prescription->doctor->doctor_name, 'url' => $prescription->doctor->portrait_url])
+                            <span>{{ $prescription->doctor->doctor_name }}</span>
+                        </div>
+                    </td>
                     <td class="text-muted">{{ \Illuminate\Support\Str::limit($prescription->diagnosis, 60) }}</td>
                     <td><span class="badge badge-soft-primary">{{ $prescription->items_count }}</span></td>
                     <td class="text-end">

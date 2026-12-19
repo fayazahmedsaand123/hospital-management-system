@@ -52,6 +52,10 @@ class PatientController extends Controller
     {
         $data = $this->validatedData($request);
 
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $this->storePhoto($request);
+        }
+
         $patient = DB::transaction(function () use ($data) {
             $data['patient_code'] = Patient::generatePatientCode();
 
@@ -66,7 +70,14 @@ class PatientController extends Controller
 
     public function update(Request $request, Patient $patient)
     {
-        $patient->update($this->validatedData($request));
+        $data = $this->validatedData($request);
+
+        if ($request->hasFile('photo')) {
+            $this->deletePhoto($patient);
+            $data['photo'] = $this->storePhoto($request);
+        }
+
+        $patient->update($data);
 
         return response()->json(['message' => 'Patient updated successfully.']);
     }
@@ -117,6 +128,7 @@ class PatientController extends Controller
             ], 422);
         }
 
+        $this->deletePhoto($patient);
         $patient->delete();
 
         return response()->json(['message' => 'Patient deleted successfully.']);
@@ -124,7 +136,7 @@ class PatientController extends Controller
 
     private function validatedData(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'patient_name' => ['required', 'string', 'max:120'],
             'gender' => ['required', Rule::in(['Male', 'Female', 'Other'])],
             'date_of_birth' => ['required', 'date', 'before:today'],
@@ -133,6 +145,35 @@ class PatientController extends Controller
             'address' => ['nullable', 'string', 'max:500'],
             'blood_group' => ['nullable', Rule::in(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'])],
             'emergency_contact' => ['nullable', 'string', 'max:100'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
+
+        unset($data['photo']);
+
+        return $data;
+    }
+
+    private function storePhoto(Request $request): string
+    {
+        $directory = public_path('uploads/patients');
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $file = $request->file('photo');
+        $filename = uniqid('patient_', true) . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return $filename;
+    }
+
+    private function deletePhoto(Patient $patient): void
+    {
+        if ($patient->photo) {
+            $path = public_path('uploads/patients/' . $patient->photo);
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
     }
 }

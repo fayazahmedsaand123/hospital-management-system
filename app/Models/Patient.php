@@ -14,6 +14,7 @@ class Patient extends Model
     protected $fillable = [
         'patient_code',
         'patient_name',
+        'photo',
         'gender',
         'date_of_birth',
         'phone',
@@ -26,6 +27,8 @@ class Patient extends Model
     protected $casts = [
         'date_of_birth' => 'date',
     ];
+
+    protected $appends = ['portrait_url', 'initials'];
 
     public function appointments(): HasMany
     {
@@ -47,6 +50,31 @@ class Patient extends Model
         return $this->date_of_birth
             ? Carbon::parse($this->date_of_birth)->age
             : null;
+    }
+
+    /**
+     * Uploaded patient photo or a deterministic portrait fallback.
+     */
+    public function getPortraitUrlAttribute(): string
+    {
+        if ($this->photo && file_exists(public_path('uploads/patients/' . $this->photo))) {
+            return asset('uploads/patients/' . $this->photo);
+        }
+
+        $gender = strtolower($this->gender ?? '');
+        $folder = $gender === 'female' ? 'women' : 'men';
+        $number = ((int) ($this->id ?? 0) * 17 + strlen($this->patient_name ?? '')) % 90 + 1;
+
+        return "https://randomuser.me/api/portraits/{$folder}/{$number}.jpg";
+    }
+
+    public function getInitialsAttribute(): string
+    {
+        return \Illuminate\Support\Str::of($this->patient_name ?? '')
+            ->explode(' ')
+            ->map(fn ($part) => mb_substr($part, 0, 1))
+            ->take(2)
+            ->implode('');
     }
 
     public function scopeSearch($query, ?string $term)

@@ -59,7 +59,7 @@ class AuthTest extends TestCase
     {
         $user = $this->makeUser('admin');
 
-        $this->actingAs($user)->post('/logout')->assertRedirect(route('login'));
+        $this->actingAs($user)->post('/logout')->assertRedirect(route('home'));
 
         $this->assertGuest();
     }

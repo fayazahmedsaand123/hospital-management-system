@@ -113,8 +113,8 @@ class AuthController extends Controller
         // Regenerate the CSRF token
         $request->session()->regenerateToken();
 
-        // Redirect to login with a goodbye message
-        return redirect()->route('login')
+        // Redirect to the public homepage with a goodbye message
+        return redirect()->route('home')
             ->with('success', 'You have been logged out successfully.');
     }
 }

@@ -268,7 +268,7 @@
         <div class="container about-inner">
             <div class="about-visual">
                 <div class="about-photo">
-                    <img src="{{ asset('images/about-doctor.jpg') }}" alt="Doctor reviewing patient notes" class="about-img">
+                    <img src="{{ asset('images/doctor-care.jpg') }}?v={{ filemtime(public_path('images/doctor-care.jpg')) }}" alt="Doctor writing patient notes at a hospital desk" class="about-img">
                 </div>
                 <div class="about-badge">
                     <strong>25+</strong>

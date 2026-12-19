@@ -1,8 +1,8 @@
 @php($user = auth()->user())
 <aside class="sidebar">
     <div class="sidebar-brand">
-        <div class="brand-icon">
-            <i class="bi bi-hospital-fill"></i>
+        <div class="brand-icon brand-icon-logo">
+            <img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo">
         </div>
         <div>
             <p class="brand-title">Hospital Management</p>

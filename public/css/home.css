@@ -138,6 +138,18 @@ svg {
     box-shadow: 0 8px 18px rgba(24, 119, 242, .35);
 }
 
+.brand-mark-logo {
+    background: transparent;
+    overflow: hidden;
+    padding: 0;
+}
+
+.brand-mark-logo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
 .brand span b {
     color: var(--blue);
 }
@@ -648,6 +660,13 @@ svg {
 
 .about-photo i {
     opacity: .92;
+}
+
+.about-photo .about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .about-badge {

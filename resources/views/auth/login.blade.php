@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Login — Hospital Management System</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 
     {{-- Bootstrap 5 CSS (CDN) --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -54,15 +55,22 @@
 
         /* The hospital cross/plus icon in the header */
         .login-header .hospital-icon {
-            width: 64px;
-            height: 64px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
+            width: 68px;
+            height: 68px;
+            background: transparent;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 1rem;
-            font-size: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 12px 26px rgba(4, 16, 42, 0.35);
+        }
+
+        .login-header .hospital-icon img {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         /* Form section below the header */
@@ -127,7 +135,7 @@
         {{-- ===== TOP HEADER BANNER ===== --}}
         <div class="login-header">
             <div class="hospital-icon">
-                <i class="bi bi-hospital-fill"></i>
+                <img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo">
             </div>
             <h4 class="fw-bold mb-1">Hospital Management</h4>
             <p class="mb-0 opacity-75" style="font-size: 0.9rem;">

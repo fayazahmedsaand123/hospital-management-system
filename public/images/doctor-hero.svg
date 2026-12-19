@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Doctor with digital medical icons">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#79c4f5"/>
+      <stop offset=".55" stop-color="#bfe3fb"/>
+      <stop offset="1" stop-color="#e9f5fe"/>
+    </linearGradient>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#9ed4ff" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8f1fb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#8fd0ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#sky)"/>
+
+  <g fill="#ffffff" opacity=".55" filter="url(#soft)">
+    <ellipse cx="135" cy="95" rx="95" ry="42"/>
+    <ellipse cx="705" cy="70" rx="110" ry="46"/>
+    <ellipse cx="520" cy="130" rx="70" ry="28"/>
+  </g>
+
+  <!-- Doctor figure -->
+  <g>
+    <!-- neck + head -->
+    <rect x="524" y="112" width="56" height="74" rx="26" fill="#f0c4a4"/>
+    <ellipse cx="552" cy="82" rx="54" ry="62" fill="#f6d0b3"/>
+    <path d="M498 80c0-38 24-64 54-64s54 26 54 64c-8-22-26-34-54-34s-46 12-54 34z" fill="#6b4a35"/>
+    <path d="M500 74c-6 10-6 26 2 34l4-30zM604 74c6 10 6 26-2 34l-4-30z" fill="#6b4a35"/>
+    <!-- shirt -->
+    <path d="M470 560V300c0-56 34-98 82-98s82 42 82 98v260z" fill="#dcebfa"/>
+    <!-- white coat -->
+    <path d="M452 560V310c0-66 40-114 100-114 14 0 26 2 38 8l-34 42-12 314z" fill="url(#coat)"/>
+    <path d="M652 560V310c0-66-40-114-100-114-14 0-26 2-38 8l34 42 12 314z" fill="url(#coat)"/>
+    <!-- coat lapels -->
+    <path d="M552 204l-26 40 26 40 26-40z" fill="#ffffff" stroke="#d5e3f3" stroke-width="3"/>
+    <path d="M552 284v276" stroke="#d5e3f3" stroke-width="3"/>
+    <!-- shirt collar + tie -->
+    <path d="M526 200l26 32 26-32-14-10-12 16-12-16z" fill="#ffffff"/>
+    <path d="M552 232l-9 12 9 76 9-76z" fill="#1877f2"/>
+    <!-- stethoscope -->
+    <path d="M498 214c-28 28-30 82 4 108 18 14 42 12 54-2" fill="none" stroke="#22344f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M594 214c18 20 24 48 16 74" fill="none" stroke="#22344f" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="562" cy="332" r="18" fill="#c9d3df" stroke="#22344f" stroke-width="7"/>
+    <circle cx="562" cy="332" r="7" fill="#8a99ab"/>
+    <!-- pocket + badge -->
+    <rect x="604" y="360" width="58" height="72" rx="8" fill="#eef5fd" stroke="#d5e3f3" stroke-width="3"/>
+    <rect x="614" y="374" width="38" height="8" rx="4" fill="#1877f2" opacity=".8"/>
+    <rect x="614" y="390" width="26" height="6" rx="3" fill="#9db4cd"/>
+    <rect x="614" y="404" width="30" height="6" rx="3" fill="#9db4cd"/>
+    <!-- hand holding hologram -->
+    <path d="M452 420c30 12 66 10 96-8 12-8 26-2 28 12 2 14-8 24-22 32-34 18-74 22-110 12z" fill="#f6d0b3"/>
+  </g>
+
+  <!-- Hexagon medical hologram -->
+  <g>
+    <circle cx="300" cy="330" r="170" fill="url(#glow)"/>
+    <g stroke="#ffffff" stroke-opacity=".55" stroke-width="2">
+      <polygon points="250,150 302,180 302,240 250,270 198,240 198,180" fill="url(#hexFill)"/>
+      <polygon points="354,150 406,180 406,240 354,270 302,240 302,180" fill="url(#hexFill)"/>
+      <polygon points="198,270 250,300 250,360 198,390 146,360 146,300" fill="url(#hexFill)"/>
+      <polygon points="302,270 354,300 354,360 302,390 250,360 250,300" fill="url(#hexFill)"/>
+      <polygon points="406,270 458,300 458,360 406,390 354,360 354,300" fill="url(#hexFill)"/>
+      <polygon points="250,390 302,420 302,480 250,510 198,480 198,420" fill="url(#hexFill)"/>
+      <polygon points="354,390 406,420 406,480 354,510 302,480 302,420" fill="url(#hexFill)"/>
+    </g>
+
+    <!-- medical icons inside hexagons -->
+    <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- heart -->
+      <path d="M250 205c-10-10-26-2-26 12 0 14 16 24 26 32 10-8 26-18 26-32 0-14-16-22-26-12z"/>
+      <!-- cross -->
+      <path d="M354 200v28M340 214h28"/>
+      <!-- pulse -->
+      <path d="M166 330h18l8-18 12 36 10-26 8 16h16"/>
+      <!-- pill -->
+      <rect x="291" y="311" width="42" height="24" rx="12" transform="rotate(-40 312 323)"/>
+      <path d="M302 342l22-22"/>
+      <!-- flask -->
+      <path d="M414 320v18l14 22h20l14-22v-18"/>
+      <path d="M424 320h28M420 342h36"/>
+      <!-- stethoscope icon -->
+      <path d="M244 442c-14 0-22-10-22-24v-14M262 404v14c0 14-8 24-18 24"/>
+      <circle cx="240" cy="470" r="8"/>
+      <!-- DNA / molecule -->
+      <path d="M336 420c18 12 18 28 0 40M372 420c-18 12-18 28 0 40M340 432h28M340 448h28"/>
+    </g>
+    <circle cx="300" cy="330" r="52" fill="#ffffff" opacity=".35" filter="url(#soft)"/>
+  </g>
+</svg>

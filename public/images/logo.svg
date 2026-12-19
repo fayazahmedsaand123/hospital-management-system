@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hospital Management">
+  <defs>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4aa3ff"/>
+      <stop offset="1" stop-color="#1877f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#logoBg)"/>
+  <path d="M18 51V28.5L32 19l14 9.5V51h-9V40h-10v11z" fill="#ffffff"/>
+  <path d="M29 28h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#1877f2" opacity=".92"/>
+  <rect x="22" y="44" width="3.2" height="3.2" rx=".8" fill="#9cc8ff"/>
+  <rect x="38.8" y="44" width="3.2" height="3.2" rx=".8" fill="#9cc8ff"/>
+  <rect x="22" y="37" width="3.2" height="3.2" rx=".8" fill="#9cc8ff"/>
+  <rect x="38.8" y="37" width="3.2" height="3.2" rx=".8" fill="#9cc8ff"/>
+</svg>

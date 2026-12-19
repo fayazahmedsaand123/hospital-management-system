@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name', 'Hospital Management System') }} — Your Partner in Health &amp; Wellness</title>
     <meta name="description" content="Compassionate, modern healthcare. Book appointments, meet our specialists and explore our departments.">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -82,7 +83,7 @@
 <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
         <a href="{{ route('home') }}" class="brand">
-            <span class="brand-mark"><i class="bi bi-hospital-fill"></i></span>
+            <span class="brand-mark brand-mark-logo"><img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo"></span>
             <span>Hospital <b>Management</b></span>
         </a>
 
@@ -267,7 +268,7 @@
         <div class="container about-inner">
             <div class="about-visual">
                 <div class="about-photo">
-                    <i class="bi bi-hospital-fill"></i>
+                    <img src="{{ asset('images/doctor-hero.svg') }}" alt="Doctor with digital medical icons" class="about-img">
                 </div>
                 <div class="about-badge">
                     <strong>25+</strong>
@@ -566,7 +567,7 @@
         <div class="footer-grid">
             <div>
                 <div class="brand">
-                    <span class="brand-mark"><i class="bi bi-hospital-fill"></i></span>
+                    <span class="brand-mark brand-mark-logo"><img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo"></span>
                     <span>Hospital <b>Management</b></span>
                 </div>
                 <p>Compassionate, modern healthcare for every stage of life. Your health is our highest priority.</p>

@@ -19,7 +19,9 @@ const App = (function () {
             credentials: 'same-origin',
         };
 
-        if (payload !== null) {
+        if (payload instanceof FormData) {
+            options.body = payload;
+        } else if (payload !== null) {
             headers['Content-Type'] = 'application/json';
             options.body = JSON.stringify(payload);
         }

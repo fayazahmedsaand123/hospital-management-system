@@ -61,13 +61,26 @@
         <div class="modal fade" id="doctorModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
-                    <form id="doctorForm" novalidate>
+                    <form id="doctorForm" enctype="multipart/form-data" novalidate>
                         <div class="modal-header">
                             <h5 class="modal-title" id="doctorModalTitle">Add Doctor</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="photo">Doctor Photo</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="doctor-upload-preview" id="doctorPhotoPreview">
+                                            <i class="bi bi-person-badge"></i>
+                                        </span>
+                                        <div class="flex-grow-1">
+                                            <input type="file" name="photo" id="photo"
+                                                   class="form-control" accept="image/jpeg,image/png,image/webp">
+                                            <div class="form-text">JPG, PNG or WEBP · max 4MB. Leave empty to keep the current photo.</div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="col-md-6">
                                     <label class="form-label" for="doctor_name">Full Name</label>
                                     <input type="text" name="doctor_name" id="doctor_name" class="form-control" required maxlength="120">

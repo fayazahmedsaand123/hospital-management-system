@@ -72,6 +72,10 @@ class DoctorController extends Controller
     {
         $data = $this->validatedData($request);
 
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $this->storePhoto($request);
+        }
+
         Doctor::create($data);
 
         return response()->json(['message' => 'Doctor added successfully.'], 201);
@@ -80,6 +84,11 @@ class DoctorController extends Controller
     public function update(Request $request, Doctor $doctor)
     {
         $data = $this->validatedData($request, $doctor);
+
+        if ($request->hasFile('photo')) {
+            $this->deletePhoto($doctor);
+            $data['photo'] = $this->storePhoto($request);
+        }
 
         $doctor->update($data);
 
@@ -94,6 +103,7 @@ class DoctorController extends Controller
             ], 422);
         }
 
+        $this->deletePhoto($doctor);
         $doctor->delete();
 
         return response()->json(['message' => 'Doctor deleted successfully.']);
@@ -101,7 +111,7 @@ class DoctorController extends Controller
 
     private function validatedData(Request $request, ?Doctor $doctor = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'department_id' => ['required', 'exists:departments,id'],
             'doctor_name' => ['required', 'string', 'max:120'],
             'specialization' => ['required', 'string', 'max:120'],
@@ -113,6 +123,35 @@ class DoctorController extends Controller
             'qualification' => ['nullable', 'string', 'max:150'],
             'consultation_fee' => ['required', 'numeric', 'min:0', 'max:999999'],
             'availability_status' => ['required', 'in:available,unavailable'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
+
+        unset($data['photo']);
+
+        return $data;
+    }
+
+    private function storePhoto(Request $request): string
+    {
+        $directory = public_path('uploads/doctors');
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $file = $request->file('photo');
+        $filename = uniqid('doctor_', true) . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return $filename;
+    }
+
+    private function deletePhoto(Doctor $doctor): void
+    {
+        if ($doctor->photo) {
+            $path = public_path('uploads/doctors/' . $doctor->photo);
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
     }
 }

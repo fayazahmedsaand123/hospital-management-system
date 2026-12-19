@@ -15,8 +15,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('doctorForm');
     const saveButton = document.getElementById('doctorSaveBtn');
     const modalTitle = document.getElementById('doctorModalTitle');
+    const photoInput = document.getElementById('photo');
+    const photoPreview = document.getElementById('doctorPhotoPreview');
+    const defaultAvatar = photoPreview ? photoPreview.innerHTML : '';
 
     let editId = null;
+
+    function setPhotoPreview(src) {
+        if (!photoPreview) {
+            return;
+        }
+
+        photoPreview.innerHTML = src
+            ? `<img src="${src}" alt="Doctor photo">`
+            : defaultAvatar;
+    }
+
+    if (photoInput) {
+        photoInput.addEventListener('change', () => {
+            const file = photoInput.files && photoInput.files[0];
+            if (!file) {
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => setPhotoPreview(e.target.result);
+            reader.readAsDataURL(file);
+        });
+    }
 
     async function loadTable(url = null) {
         tableArea.classList.add('table-loading');
@@ -81,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 form.email.value = record.email ?? '';
                 form.consultation_fee.value = record.consultation_fee ?? '';
                 form.availability_status.value = record.availability_status ?? 'available';
+                setPhotoPreview(record.portrait_url ?? null);
                 modalTitle.textContent = 'Edit Doctor';
                 modal.show();
             } catch (error) {
@@ -119,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
         App.clearFormErrors(form);
         form.availability_status.value = 'available';
+        setPhotoPreview(null);
         modalTitle.textContent = 'Add Doctor';
         modal.show();
     });
@@ -127,13 +154,17 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         App.clearFormErrors(form);
 
-        const payload = Object.fromEntries(new FormData(form).entries());
+        const payload = new FormData(form);
         App.setLoading(saveButton, true);
 
         try {
-            const data = editId
-                ? await App.put(`${indexUrl}/${editId}`, payload)
-                : await App.post(indexUrl, payload);
+            let data;
+            if (editId) {
+                payload.append('_method', 'PUT');
+                data = await App.post(`${indexUrl}/${editId}`, payload);
+            } else {
+                data = await App.post(indexUrl, payload);
+            }
 
             modal.hide();
             App.toast(data.message);

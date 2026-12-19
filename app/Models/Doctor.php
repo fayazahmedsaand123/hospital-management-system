@@ -15,6 +15,7 @@ class Doctor extends Model
         'user_id',
         'department_id',
         'doctor_name',
+        'photo',
         'specialization',
         'phone',
         'email',
@@ -26,6 +27,8 @@ class Doctor extends Model
     protected $casts = [
         'consultation_fee' => 'decimal:2',
     ];
+
+    protected $appends = ['portrait_url', 'initials'];
 
     public function department(): BelongsTo
     {
@@ -80,6 +83,10 @@ class Doctor extends Model
      */
     public function getPortraitUrlAttribute(): string
     {
+        if ($this->photo && file_exists(public_path('uploads/doctors/' . $this->photo))) {
+            return asset('uploads/doctors/' . $this->photo);
+        }
+
         $femaleNames = ['sarah', 'ayesha', 'rabia', 'hina', 'sana', 'fatima', 'maryam', 'zainab', 'amina', 'nadia', 'emma', 'polly'];
         $clean = trim((string) preg_replace('/^dr\.?\s*/i', '', $this->doctor_name ?? ''));
         $first = strtolower(explode(' ', $clean)[0] ?? '');

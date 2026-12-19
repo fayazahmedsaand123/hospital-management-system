@@ -492,8 +492,12 @@
         (function () {
             if (typeof Chart === 'undefined') return;
 
+            function initCharts() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const gridColor = isDark ? '#1e2b42' : '#eef2f8';
+            const emptyColor = isDark ? '#1e2b42' : '#e5e9f2';
             Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
-            Chart.defaults.color = '#6b7280';
+            Chart.defaults.color = isDark ? '#94a3b8' : '#6b7280';
 
             const trendCanvas = document.getElementById('trendChart');
             if (trendCanvas) {
@@ -536,7 +540,7 @@
                             y: {
                                 beginAtZero: true,
                                 ticks: { precision: 0 },
-                                grid: { color: '#eef2f8' },
+                                grid: { color: gridColor },
                                 border: { display: false },
                             },
                             x: {
@@ -563,7 +567,7 @@
                         labels: statuses,
                         datasets: [{
                             data: total > 0 ? values : [1],
-                            backgroundColor: total > 0 ? colors : ['#e5e9f2'],
+                            backgroundColor: total > 0 ? colors : [emptyColor],
                             borderWidth: 0,
                             hoverOffset: 6,
                         }],
@@ -608,7 +612,7 @@
                             y: {
                                 beginAtZero: true,
                                 ticks: { precision: 0 },
-                                grid: { color: '#eef2f8' },
+                                grid: { color: gridColor },
                                 border: { display: false },
                             },
                             x: { grid: { display: false }, border: { display: false } },
@@ -643,7 +647,7 @@
                             x: {
                                 beginAtZero: true,
                                 ticks: { precision: 0 },
-                                grid: { color: '#eef2f8' },
+                                grid: { color: gridColor },
                                 border: { display: false },
                             },
                             y: { grid: { display: false }, border: { display: false } },
@@ -665,7 +669,7 @@
                         labels: labels.length ? labels : ['No data'],
                         datasets: [{
                             data: values.length ? values : [1],
-                            backgroundColor: labels.length ? palette.slice(0, labels.length) : ['#e5e9f2'],
+                            backgroundColor: labels.length ? palette.slice(0, labels.length) : [emptyColor],
                             borderWidth: 0,
                             hoverOffset: 6,
                         }],
@@ -698,7 +702,7 @@
                         labels: statuses,
                         datasets: [{
                             data: total > 0 ? values : [1],
-                            backgroundColor: total > 0 ? statuses.map(s => palette[s] || '#94a3b8') : ['#e5e9f2'],
+                            backgroundColor: total > 0 ? statuses.map(s => palette[s] || '#94a3b8') : [emptyColor],
                             borderWidth: 0,
                             hoverOffset: 6,
                         }],
@@ -716,6 +720,16 @@
                     },
                 });
             }
+            }
+
+            initCharts();
+
+            window.addEventListener('themechange', function () {
+                Object.values(Chart.instances).forEach(function (chart) {
+                    chart.destroy();
+                });
+                initCharts();
+            });
         })();
     </script>
 @endpush

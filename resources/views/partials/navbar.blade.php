@@ -18,6 +18,10 @@
     </div>
 
     <div class="topbar-right">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme" title="Switch theme">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </button>
+
         <span class="topbar-date">
             <i class="bi bi-calendar3"></i>
             {{ now()->format('D, d M Y') }}

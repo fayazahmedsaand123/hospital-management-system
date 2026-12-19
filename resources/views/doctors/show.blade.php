@@ -19,8 +19,11 @@
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="avatar" style="width: 56px; height: 56px; font-size: 1.1rem;">
-                            {{ strtoupper(mb_substr($doctor->doctor_name, 0, 2)) }}
+                        <span class="doctor-avatar-wrap doctor-avatar-lg">
+                            <img src="{{ $doctor->portrait_url }}" alt="{{ $doctor->doctor_name }}"
+                                 class="doctor-avatar-img"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+                            <span class="doctor-avatar-fallback">{{ strtoupper($doctor->initials) }}</span>
                         </span>
                         <div>
                             <div class="fw-bold fs-5">{{ $doctor->doctor_name }}</div>

@@ -14,8 +14,18 @@
             @forelse ($doctors as $doctor)
                 <tr>
                     <td>
-                        <div class="fw-semibold">{{ $doctor->doctor_name }}</div>
-                        <div class="text-muted small">{{ $doctor->specialization }}</div>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="doctor-avatar-wrap">
+                                <img src="{{ $doctor->portrait_url }}" alt="{{ $doctor->doctor_name }}"
+                                     class="doctor-avatar-img" loading="lazy"
+                                     onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+                                <span class="doctor-avatar-fallback">{{ strtoupper($doctor->initials) }}</span>
+                            </span>
+                            <div>
+                                <div class="fw-semibold">{{ $doctor->doctor_name }}</div>
+                                <div class="text-muted small">{{ $doctor->specialization }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td>
                         <span class="badge badge-soft-primary">{{ $doctor->department?->department_name ?? '—' }}</span>

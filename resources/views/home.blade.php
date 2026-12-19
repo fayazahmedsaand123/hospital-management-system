@@ -354,7 +354,7 @@
                                     {{ ucfirst($doctor->availability_status ?: 'available') }}
                                 </span>
                                 <img class="doctor-img" loading="lazy"
-                                     src="{{ $portraitFor($doctor->doctor_name, $index) }}"
+                                     src="{{ $doctor->portrait_url }}"
                                      alt="{{ $doctor->doctor_name }}"
                                      onerror="this.remove();this.parentElement.querySelector('.initials').style.display='grid';">
                                 <span class="initials">{{ strtoupper($party($doctor->doctor_name)) }}</span>

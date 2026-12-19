@@ -74,4 +74,28 @@ class Doctor extends Model
     {
         return $query->where('availability_status', 'available');
     }
+
+    /**
+     * Deterministic portrait URL for the doctor (used in listings and profiles).
+     */
+    public function getPortraitUrlAttribute(): string
+    {
+        $femaleNames = ['sarah', 'ayesha', 'rabia', 'hina', 'sana', 'fatima', 'maryam', 'zainab', 'amina', 'nadia', 'emma', 'polly'];
+        $clean = trim((string) preg_replace('/^dr\.?\s*/i', '', $this->doctor_name ?? ''));
+        $first = strtolower(explode(' ', $clean)[0] ?? '');
+        $isFemale = in_array($first, $femaleNames, true) || str_ends_with($first, 'a');
+        $gender = $isFemale ? 'women' : 'men';
+        $number = (strlen($this->doctor_name ?? '') * 7 + (int) ($this->id ?? 0) * 13) % 90 + 1;
+
+        return "https://randomuser.me/api/portraits/{$gender}/{$number}.jpg";
+    }
+
+    public function getInitialsAttribute(): string
+    {
+        return \Illuminate\Support\Str::of($this->doctor_name ?? '')
+            ->explode(' ')
+            ->map(fn ($part) => mb_substr($part, 0, 1))
+            ->take(2)
+            ->implode('');
+    }
 }

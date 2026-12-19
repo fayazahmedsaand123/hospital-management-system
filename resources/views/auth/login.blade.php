@@ -50,9 +50,9 @@
             justify-content: space-between;
             color: #ffffff;
             background:
-                linear-gradient(180deg, rgba(7, 25, 58, .15) 0%, rgba(7, 25, 58, .78) 100%),
-                url("{{ asset('images/doctor-hero.svg') }}") center / cover no-repeat,
-                linear-gradient(135deg, #86bbff, #1877f2 55%, #0a1f44);
+                linear-gradient(180deg, rgba(7, 25, 58, .05) 0%, rgba(7, 25, 58, .55) 55%, rgba(7, 25, 58, .9) 100%),
+                url("{{ asset('images/login-hero.jpg') }}") center / cover no-repeat,
+                #0a1f44;
         }
 
         .visual-top {

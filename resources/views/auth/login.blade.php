@@ -7,213 +7,407 @@
     <title>Login — Hospital Management System</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 
-    {{-- Bootstrap 5 CSS (CDN) --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    {{-- Bootstrap Icons (CDN) --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    {{-- Google Fonts --}}
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* =============================================
-           Hospital Login Page — Custom Styles
-           We only add styles Bootstrap doesn't cover.
-           ============================================= */
-
         * {
-            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
         }
 
         body {
-            /* Deep navy-blue gradient background for a professional medical feel */
-            background: linear-gradient(135deg, #0f2557 0%, #1a3a6b 50%, #0d6e6e 100%);
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(24, 119, 242, .16), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(13, 110, 110, .14), transparent 46%),
+                #eef3fa;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* The white login card in the center */
-        .login-card {
+        .login-shell {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 720px;
             background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            border-radius: 28px;
             overflow: hidden;
-            max-width: 420px;
-            width: 100%;
+            box-shadow: 0 40px 90px rgba(10, 31, 68, .22);
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
         }
 
-        /* Top colored banner inside the card */
-        .login-header {
-            background: linear-gradient(135deg, #1a3a6b, #0d6e6e);
-            padding: 2rem;
-            text-align: center;
-            color: white;
+        /* ============ LEFT VISUAL PANEL ============ */
+        .login-visual {
+            position: relative;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+            background:
+                linear-gradient(180deg, rgba(7, 25, 58, .15) 0%, rgba(7, 25, 58, .78) 100%),
+                url("{{ asset('images/doctor-hero.svg') }}") center / cover no-repeat,
+                linear-gradient(135deg, #86bbff, #1877f2 55%, #0a1f44);
         }
 
-        /* The hospital cross/plus icon in the header */
-        .login-header .hospital-icon {
-            width: 68px;
-            height: 68px;
-            background: transparent;
-            border-radius: 18px;
+        .visual-top {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 999px;
+            padding: .5rem 1rem;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            backdrop-filter: blur(6px);
+        }
+
+        .visual-copy h1 {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -.02em;
+            margin: 0 0 .9rem;
+        }
+
+        .visual-copy p {
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, .86);
+            max-width: 27rem;
+            margin: 0 0 1.75rem;
+        }
+
+        .visual-stats {
+            display: flex;
+            gap: 2.2rem;
+        }
+
+        .visual-stats strong {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .visual-stats span {
+            font-size: .78rem;
+            color: rgba(255, 255, 255, .74);
+            letter-spacing: .04em;
+        }
+
+        /* ============ RIGHT FORM PANEL ============ */
+        .login-panel {
+            padding: 3rem clamp(2rem, 4vw, 4rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .panel-brand {
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            overflow: hidden;
-            box-shadow: 0 12px 26px rgba(4, 16, 42, 0.35);
+            gap: .8rem;
+            margin-bottom: 2.2rem;
         }
 
-        .login-header .hospital-icon img {
-            width: 100%;
-            height: 100%;
-            display: block;
+        .panel-brand img {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(24, 119, 242, .3);
         }
 
-        /* Form section below the header */
-        .login-body {
-            padding: 2rem;
+        .panel-brand-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #0a1f44;
+            line-height: 1.2;
+            margin: 0;
         }
 
-        /* Input field focus color — teal instead of Bootstrap blue */
-        .form-control:focus {
-            border-color: #0d6e6e;
-            box-shadow: 0 0 0 0.2rem rgba(13, 110, 110, 0.2);
+        .panel-brand-sub {
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #7b8aa3;
         }
 
-        /* Input group icon background */
-        .input-group-text {
-            background-color: #f8f9fa;
-            border-right: 0;
-            color: #0d6e6e;
+        .panel-heading h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #0a1f44;
+            letter-spacing: -.02em;
+            margin: 0 0 .4rem;
         }
 
-        /* Make icon and input look connected */
-        .input-group .form-control {
-            border-left: 0;
+        .panel-heading p {
+            color: #6b7a90;
+            margin: 0 0 1.8rem;
+            font-size: .95rem;
         }
 
-        /* Login button — teal color matching the theme */
-        .btn-login {
-            background: linear-gradient(135deg, #1a3a6b, #0d6e6e);
-            border: none;
-            color: white;
+        .form-label {
             font-weight: 600;
-            padding: 0.75rem;
-            font-size: 1rem;
+            font-size: .86rem;
+            color: #22344f;
+            margin-bottom: .45rem;
+        }
+
+        .form-control {
+            border: 1.5px solid #dbe4f0;
+            border-radius: 12px;
+            padding: .85rem 1rem;
+            font-size: .95rem;
+            background: #f8fafd;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+        .form-control:focus {
+            border-color: #1877f2;
+            background: #ffffff;
+            box-shadow: 0 0 0 .22rem rgba(24, 119, 242, .15);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .form-control {
+            padding-right: 4.5rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: .55rem;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #1877f2;
+            font-size: .8rem;
+            font-weight: 700;
+            padding: .4rem .6rem;
             border-radius: 8px;
-            transition: opacity 0.2s ease;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: rgba(24, 119, 242, .1);
+        }
+
+        .form-check-label {
+            font-size: .88rem;
+            color: #5b6a80;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #1877f2, #0d6e6e);
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: .95rem;
+            border-radius: 12px;
+            box-shadow: 0 12px 26px rgba(24, 119, 242, .28);
+            transition: transform .15s ease, box-shadow .15s ease;
         }
 
         .btn-login:hover {
-            opacity: 0.9;
-            color: white;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 16px 30px rgba(24, 119, 242, .34);
         }
 
-        /* Role info badges at the bottom */
         .demo-credentials {
-            background: #f0f7f7;
-            border: 1px solid #c3e0e0;
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            font-size: 0.82rem;
+            background: #f4f8fd;
+            border: 1px solid #dbe7f5;
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            font-size: .84rem;
         }
 
-        .demo-credentials .badge-role {
-            font-size: 0.72rem;
-            padding: 0.25em 0.55em;
+        .demo-credentials .demo-title {
+            font-size: .78rem;
+            font-weight: 700;
+            color: #4a5b73;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: .55rem;
+        }
+
+        .demo-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .22rem 0;
+            color: #5b6a80;
+            flex-wrap: wrap;
+        }
+
+        .role-pill {
+            display: inline-block;
+            min-width: 74px;
+            text-align: center;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            padding: .22rem .55rem;
+            border-radius: 999px;
+            color: #ffffff;
+        }
+
+        .role-admin { background: #d9485f; }
+        .role-doctor { background: #1f9d6c; }
+        .role-reception { background: #1877f2; }
+
+        .login-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #8a99b0;
+            font-size: .78rem;
+        }
+
+        .alert {
+            border-radius: 12px;
+            font-size: .88rem;
+        }
+
+        @media (max-width: 991.98px) {
+            body {
+                padding: .9rem;
+            }
+
+            .login-shell {
+                grid-template-columns: 1fr;
+                min-height: 0;
+                border-radius: 22px;
+            }
+
+            .login-visual {
+                min-height: 260px;
+                padding: 1.75rem;
+            }
+
+            .visual-copy p {
+                display: none;
+            }
+
+            .visual-stats {
+                gap: 1.5rem;
+            }
+
+            .login-panel {
+                padding: 2rem 1.5rem 2.25rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .visual-stats {
+                display: none;
+            }
+
+            .login-visual {
+                min-height: 210px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="login-card">
+    <div class="login-shell">
 
-        {{-- ===== TOP HEADER BANNER ===== --}}
-        <div class="login-header">
-            <div class="hospital-icon">
-                <img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo">
+        {{-- LEFT: FULL IMAGE PANEL --}}
+        <section class="login-visual">
+            <div class="visual-top">Staff Portal</div>
+
+            <div class="visual-copy">
+                <h1>Modern care,<br>managed with clarity.</h1>
+                <p>
+                    One secure workspace for doctors, reception and administrators —
+                    patients, appointments, prescriptions and billing all in one place.
+                </p>
+                <div class="visual-stats">
+                    <div>
+                        <strong>25+</strong>
+                        <span>Years of care</span>
+                    </div>
+                    <div>
+                        <strong>40+</strong>
+                        <span>Specialists</span>
+                    </div>
+                    <div>
+                        <strong>24/7</strong>
+                        <span>Emergency</span>
+                    </div>
+                </div>
             </div>
-            <h4 class="fw-bold mb-1">Hospital Management</h4>
-            <p class="mb-0 opacity-75" style="font-size: 0.9rem;">
-                Secure Staff Portal — Please sign in
-            </p>
-        </div>
+        </section>
 
-        {{-- ===== FORM BODY ===== --}}
-        <div class="login-body">
+        {{-- RIGHT: LOGIN FORM --}}
+        <section class="login-panel">
+            <div class="panel-brand">
+                <img src="{{ asset('images/logo.svg') }}" alt="Hospital Management logo">
+                <div>
+                    <p class="panel-brand-title">Hospital Management</p>
+                    <span class="panel-brand-sub">Staff Portal</span>
+                </div>
+            </div>
 
-            {{-- Success message (e.g. after logout) --}}
+            <div class="panel-heading">
+                <h2>Welcome back</h2>
+                <p>Please sign in to access your dashboard.</p>
+            </div>
+
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show py-2" role="alert">
-                    <i class="bi bi-check-circle me-1"></i>
                     {{ session('success') }}
                     <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
-            {{-- General error messages --}}
             @if ($errors->any())
                 <div class="alert alert-danger py-2" role="alert">
-                    <i class="bi bi-exclamation-triangle me-1"></i>
                     {{ $errors->first() }}
                 </div>
             @endif
 
-            {{-- ===== LOGIN FORM ===== --}}
-            {{--
-                action="{{ route('login') }}" → sends POST to /login
-                The @csrf directive inserts a hidden CSRF token field.
-                Laravel checks this token to prevent Cross-Site Request Forgery attacks.
-            --}}
             <form method="POST" action="{{ route('login') }}" id="loginForm">
                 @csrf
 
-                {{-- Email Field --}}
                 <div class="mb-3">
-                    <label for="email" class="form-label fw-500 text-dark">
-                        Email Address
-                    </label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-envelope-fill"></i>
-                        </span>
-                        {{--
-                            old('email') re-fills the field if validation fails
-                            so the user doesn't have to retype their email.
-                            :class adds 'is-invalid' Bootstrap class when there's an email error.
-                        --}}
-                        <input
-                            type="email"
-                            class="form-control @error('email') is-invalid @enderror"
-                            id="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            placeholder="Enter your email"
-                            autofocus
-                            required
-                        >
-                    </div>
-                    {{-- Show email-specific error below the field --}}
+                    <label for="email" class="form-label">Email Address</label>
+                    <input
+                        type="email"
+                        class="form-control @error('email') is-invalid @enderror"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="Enter your email"
+                        autofocus
+                        required
+                    >
                     @error('email')
-                        <div class="text-danger mt-1" style="font-size: 0.85rem;">
-                            <i class="bi bi-exclamation-circle"></i> {{ $message }}
-                        </div>
+                        <div class="text-danger mt-1" style="font-size: 0.85rem;">{{ $message }}</div>
                     @enderror
                 </div>
 
-                {{-- Password Field --}}
                 <div class="mb-3">
-                    <label for="password" class="form-label fw-500 text-dark">
-                        Password
-                    </label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-lock-fill"></i>
-                        </span>
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-wrap">
                         <input
                             type="password"
                             class="form-control @error('password') is-invalid @enderror"
@@ -222,24 +416,20 @@
                             placeholder="Enter your password"
                             required
                         >
-                        {{-- Toggle password visibility button --}}
                         <button
-                            class="btn btn-outline-secondary"
+                            class="password-toggle"
                             type="button"
                             id="togglePassword"
                             title="Show/Hide Password"
                         >
-                            <i class="bi bi-eye-fill" id="eyeIcon"></i>
+                            Show
                         </button>
                     </div>
                     @error('password')
-                        <div class="text-danger mt-1" style="font-size: 0.85rem;">
-                            <i class="bi bi-exclamation-circle"></i> {{ $message }}
-                        </div>
+                        <div class="text-danger mt-1" style="font-size: 0.85rem;">{{ $message }}</div>
                     @enderror
                 </div>
 
-                {{-- Remember Me Checkbox --}}
                 <div class="mb-4 d-flex align-items-center justify-content-between">
                     <div class="form-check">
                         <input
@@ -248,83 +438,56 @@
                             id="remember"
                             name="remember"
                         >
-                        <label class="form-check-label text-secondary" for="remember">
+                        <label class="form-check-label" for="remember">
                             Remember me
                         </label>
                     </div>
                 </div>
 
-                {{-- Submit Button --}}
                 <button type="submit" class="btn btn-login w-100" id="submitBtn">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>
                     Sign In to System
                 </button>
             </form>
 
-            {{-- ===== DEMO CREDENTIALS (Development Only) ===== --}}
-            <div class="demo-credentials mt-3">
-                <div class="text-muted mb-1 fw-semibold" style="font-size: 0.8rem;">
-                    <i class="bi bi-info-circle me-1"></i> Demo Credentials
+            <div class="demo-credentials mt-4">
+                <div class="demo-title">Demo Credentials</div>
+                <div class="demo-row">
+                    <span class="role-pill role-admin">Admin</span>
+                    <span>admin@hospital.com / password123</span>
                 </div>
-                <div class="d-flex flex-column gap-1">
-                    <div>
-                        <span class="badge bg-danger badge-role">Admin</span>
-                        <span class="text-muted ms-1">admin@hospital.com</span>
-                        <span class="text-muted">/</span>
-                        <span class="text-muted">password123</span>
-                    </div>
-                    <div>
-                        <span class="badge bg-success badge-role">Doctor</span>
-                        <span class="text-muted ms-1">doctor@hospital.com</span>
-                        <span class="text-muted">/</span>
-                        <span class="text-muted">password123</span>
-                    </div>
-                    <div>
-                        <span class="badge bg-primary badge-role">Reception</span>
-                        <span class="text-muted ms-1">reception@hospital.com</span>
-                        <span class="text-muted">/</span>
-                        <span class="text-muted">password123</span>
-                    </div>
+                <div class="demo-row">
+                    <span class="role-pill role-doctor">Doctor</span>
+                    <span>doctor@hospital.com / password123</span>
+                </div>
+                <div class="demo-row">
+                    <span class="role-pill role-reception">Reception</span>
+                    <span>reception@hospital.com / password123</span>
                 </div>
             </div>
 
-        </div>{{-- end login-body --}}
+            <div class="login-footer">
+                &copy; {{ date('Y') }} Hospital Management System. All rights reserved.
+            </div>
+        </section>
 
-        {{-- Footer --}}
-        <div class="text-center text-muted pb-3" style="font-size: 0.78rem;">
-            &copy; {{ date('Y') }} Hospital Management System. All rights reserved.
-        </div>
+    </div>
 
-    </div>{{-- end login-card --}}
-
-    {{-- Bootstrap 5 JS (CDN) --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // =============================================
-        // Toggle Password Visibility
-        // When user clicks the eye icon, switch
-        // password field between 'text' and 'password'
-        // =============================================
-        const toggleBtn  = document.getElementById('togglePassword');
+        const toggleBtn = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
-        const eyeIcon    = document.getElementById('eyeIcon');
 
         toggleBtn.addEventListener('click', function () {
-            // Check current type and swap it
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
-                eyeIcon.classList.replace('bi-eye-fill', 'bi-eye-slash-fill');
+                toggleBtn.textContent = 'Hide';
             } else {
                 passwordInput.type = 'password';
-                eyeIcon.classList.replace('bi-eye-slash-fill', 'bi-eye-fill');
+                toggleBtn.textContent = 'Show';
             }
         });
 
-        // =============================================
-        // Show loading state on form submit
-        // Prevents double-clicking the submit button
-        // =============================================
         document.getElementById('loginForm').addEventListener('submit', function () {
             const btn = document.getElementById('submitBtn');
             btn.disabled = true;

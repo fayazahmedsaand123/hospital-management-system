@@ -98,6 +98,32 @@ class DashboardController extends Controller
             ->orderBy('appointment_time')
             ->first();
 
+        // Last seven days visit count for the weekly bar chart.
+        $weeklyAppointments = collect(range(6, 0))
+            ->map(function ($daysAgo) use ($appointments) {
+                $day = now()->subDays($daysAgo);
+                return [
+                    'label' => $day->format('D'),
+                    'count' => $appointments()->whereDate('appointment_date', $day)->count(),
+                ];
+            });
+
+        // Patient gender mix for the demographics doughnut.
+        $genderDistribution = ($isDoctor
+            ? Patient::whereIn('id', $appointments()->select('patient_id'))
+            : Patient::query())
+            ->select('gender', DB::raw('count(*) as total'))
+            ->groupBy('gender')
+            ->pluck('total', 'gender');
+
+        // Billing status totals (admin / receptionist only).
+        $paymentDistribution = $isDoctor
+            ? collect()
+            : Bill::query()
+                ->select('payment_status', DB::raw('count(*) as total'))
+                ->groupBy('payment_status')
+                ->pluck('total', 'payment_status');
+
         return view('dashboard', [
             'isDoctor' => $isDoctor,
             'doctor' => $doctor,
@@ -110,6 +136,9 @@ class DashboardController extends Controller
             'statusBreakdown' => $statusBreakdown,
             'monthlyTrend' => $monthlyTrend,
             'nextAppointment' => $nextAppointment,
+            'weeklyAppointments' => $weeklyAppointments,
+            'genderDistribution' => $genderDistribution,
+            'paymentDistribution' => $paymentDistribution,
         ]);
     }
 }

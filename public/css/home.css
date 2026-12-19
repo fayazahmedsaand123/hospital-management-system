@@ -735,11 +735,12 @@ svg {
 }
 
 .doctor-photo {
-    height: 190px;
+    height: 210px;
     display: grid;
     place-items: center;
     background: linear-gradient(160deg, #eaf3ff, #cbe2ff);
     position: relative;
+    overflow: hidden;
 }
 
 .doctor-photo .initials {
@@ -748,17 +749,30 @@ svg {
     border-radius: 50%;
     background: linear-gradient(135deg, var(--blue), #45a0ff);
     color: #fff;
-    display: grid;
+    display: none;
     place-items: center;
     font-size: 1.9rem;
     font-weight: 800;
     box-shadow: 0 12px 26px rgba(24, 119, 242, .35);
 }
 
+.doctor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform .35s ease;
+}
+
+.doctor-card:hover .doctor-img {
+    transform: scale(1.05);
+}
+
 .doctor-avail {
     position: absolute;
     top: 14px;
     right: 14px;
+    z-index: 2;
     font-size: .68rem;
     font-weight: 700;
     padding: .28rem .7rem;
@@ -1042,5 +1056,364 @@ svg {
 
     .about-badge {
         right: 8px;
+    }
+}
+
+/* ============ Features strip ============ */
+.features-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -2.6rem;
+    padding-bottom: .5rem;
+}
+
+.features-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.feature-tile {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.3rem 1.2rem;
+    box-shadow: 0 16px 38px rgba(10, 31, 68, .08);
+    display: flex;
+    gap: .9rem;
+    align-items: flex-start;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px rgba(10, 31, 68, .13);
+}
+
+.feature-tile .ft-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+.feature-tile h4 {
+    margin: 0 0 .2rem;
+    font-size: .93rem;
+    color: var(--blue-deep);
+}
+
+.feature-tile p {
+    margin: 0;
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+/* ============ Why choose us ============ */
+.why {
+    background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+}
+
+.why-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.5rem;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9e0fb;
+    box-shadow: var(--shadow);
+}
+
+.why-card .wc-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #eaf3ff, #d5e8ff);
+    color: var(--blue);
+}
+
+.why-card h3 {
+    margin: 0 0 .45rem;
+    font-size: 1.02rem;
+    color: var(--blue-deep);
+}
+
+.why-card p {
+    margin: 0;
+    font-size: .86rem;
+    color: var(--muted);
+}
+
+/* ============ How it works ============ */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+    position: relative;
+}
+
+.step-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.8rem 1.5rem 1.5rem;
+    box-shadow: var(--shadow);
+    z-index: 1;
+}
+
+.step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #45a0ff);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 10px 22px rgba(24, 119, 242, .32);
+}
+
+.step-card h3 {
+    margin: 0 0 .4rem;
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+}
+
+.step-card p {
+    margin: 0;
+    font-size: .86rem;
+    color: var(--muted);
+}
+
+/* ============ Testimonials ============ */
+.testimonials {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+}
+
+.testimonial-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    transition: transform .2s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+}
+
+.testimonial-stars {
+    color: #f5a623;
+    font-size: .9rem;
+    letter-spacing: .1em;
+}
+
+.testimonial-card blockquote {
+    margin: 0;
+    font-size: .9rem;
+    color: #33425c;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.testimonial-person {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.testimonial-person img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dbeafe;
+}
+
+.testimonial-person strong {
+    display: block;
+    font-size: .88rem;
+    color: var(--blue-deep);
+}
+
+.testimonial-person span {
+    font-size: .76rem;
+    color: var(--muted);
+}
+
+/* ============ Blog / health tips ============ */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+}
+
+.blog-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.blog-thumb {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    color: #fff;
+}
+
+.blog-body {
+    padding: 1.3rem 1.4rem 1.5rem;
+}
+
+.blog-meta {
+    display: flex;
+    gap: .9rem;
+    font-size: .74rem;
+    color: var(--muted);
+    margin-bottom: .65rem;
+}
+
+.blog-meta i {
+    color: var(--blue);
+    margin-right: .25rem;
+}
+
+.blog-body h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.03rem;
+    line-height: 1.4;
+    color: var(--blue-deep);
+}
+
+.blog-body p {
+    margin: 0 0 .9rem;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.blog-link {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+/* ============ FAQ ============ */
+.faq {
+    background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    gap: .9rem;
+}
+
+.faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    box-shadow: 0 6px 18px rgba(10, 31, 68, .05);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: .93rem;
+    color: var(--blue-deep);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '\F282';
+    font-family: 'bootstrap-icons';
+    color: var(--blue);
+    transition: transform .2s ease;
+    font-size: 1rem;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.faq-item p {
+    margin: .8rem 0 0;
+    font-size: .87rem;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ============ Extra responsive ============ */
+@media (max-width: 991.98px) {
+    .features-strip,
+    .why-grid,
+    .steps-grid,
+    .testimonial-grid,
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-wrap {
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .features-strip,
+    .why-grid,
+    .steps-grid,
+    .testimonial-grid,
+    .blog-grid {
+        grid-template-columns: 1fr;
     }
 }

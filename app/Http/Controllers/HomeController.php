@@ -21,7 +21,7 @@ class HomeController extends Controller
         $doctors = Doctor::query()
             ->with('department')
             ->orderBy('doctor_name')
-            ->take(4)
+            ->take(8)
             ->get();
 
         $stats = [

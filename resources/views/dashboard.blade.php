@@ -209,6 +209,75 @@
         </div>
     </div>
 
+    {{-- Secondary charts --}}
+    <div class="row g-3 mb-3">
+        <div class="col-md-6 {{ $isDoctor ? 'col-xl-4' : 'col-xl-3' }}">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Weekly Visits</h3>
+                        <p>Appointments per day</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-box-sm">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 {{ $isDoctor ? 'col-xl-4' : 'col-xl-3' }}">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Department Visits</h3>
+                        <p>Appointments by unit</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-box-sm">
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 {{ $isDoctor ? 'col-xl-4' : 'col-xl-3' }}">
+            <div class="dash-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Patient Demographics</h3>
+                        <p>Gender distribution</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-box-sm">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @unless ($isDoctor)
+            <div class="col-md-6 col-xl-3">
+                <div class="dash-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Billing Status</h3>
+                            <p>Invoices by payment state</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="chart-box-sm">
+                            <canvas id="billingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endunless
+    </div>
+
     <div class="row g-3">
         {{-- Today's schedule --}}
         <div class="col-xl-5">
@@ -510,6 +579,138 @@
                                 backgroundColor: '#0f2557',
                                 padding: 10,
                                 cornerRadius: 10,
+                            },
+                        },
+                    },
+                });
+            }
+
+            const weeklyCanvas = document.getElementById('weeklyChart');
+            if (weeklyCanvas) {
+                new Chart(weeklyCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: @json($weeklyAppointments->pluck('label')),
+                        datasets: [{
+                            label: 'Appointments',
+                            data: @json($weeklyAppointments->pluck('count')),
+                            backgroundColor: 'rgba(37, 99, 235, .82)',
+                            hoverBackgroundColor: '#2563eb',
+                            borderRadius: 7,
+                            maxBarThickness: 26,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                grid: { color: '#eef2f8' },
+                                border: { display: false },
+                            },
+                            x: { grid: { display: false }, border: { display: false } },
+                        },
+                    },
+                });
+            }
+
+            const departmentCanvas = document.getElementById('departmentChart');
+            if (departmentCanvas) {
+                new Chart(departmentCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: @json($departmentStats->pluck('department_name')),
+                        datasets: [{
+                            label: 'Visits',
+                            data: @json($departmentStats->pluck('appointments_count')),
+                            backgroundColor: [
+                                '#2563eb', '#0d9488', '#22c55e', '#f59e0b',
+                                '#8b5cf6', '#ef4444', '#06b6d4', '#ec4899',
+                            ],
+                            borderRadius: 6,
+                            maxBarThickness: 20,
+                        }],
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                grid: { color: '#eef2f8' },
+                                border: { display: false },
+                            },
+                            y: { grid: { display: false }, border: { display: false } },
+                        },
+                    },
+                });
+            }
+
+            const genderCanvas = document.getElementById('genderChart');
+            if (genderCanvas) {
+                const genderData = @json($genderDistribution);
+                const labels = Object.keys(genderData);
+                const values = Object.values(genderData);
+                const palette = ['#2563eb', '#ec4899', '#f59e0b', '#0d9488'];
+
+                new Chart(genderCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels.length ? labels : ['No data'],
+                        datasets: [{
+                            data: values.length ? values : [1],
+                            backgroundColor: labels.length ? palette.slice(0, labels.length) : ['#e5e9f2'],
+                            borderWidth: 0,
+                            hoverOffset: 6,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '68%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 12 },
+                            },
+                        },
+                    },
+                });
+            }
+
+            const billingCanvas = document.getElementById('billingChart');
+            if (billingCanvas) {
+                const billingData = @json($paymentDistribution);
+                const statuses = @json(\App\Models\Bill::PAYMENT_STATUSES);
+                const values = statuses.map(s => billingData[s] || 0);
+                const total = values.reduce((a, b) => a + b, 0);
+                const palette = { 'Paid': '#22c55e', 'Partially Paid': '#f59e0b', 'Unpaid': '#ef4444' };
+
+                new Chart(billingCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: statuses,
+                        datasets: [{
+                            data: total > 0 ? values : [1],
+                            backgroundColor: total > 0 ? statuses.map(s => palette[s] || '#94a3b8') : ['#e5e9f2'],
+                            borderWidth: 0,
+                            hoverOffset: 6,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '68%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 12 },
                             },
                         },
                     },
